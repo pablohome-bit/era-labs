@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Era Labs: plugins de producción musical. Prototipo para revisar con Gonzalo Merino.">
+<meta name="theme-color" content="#170E1F">
+<title>Era Labs, prototipo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+body{margin:0;background:#170E1F}
+a{color:#FFB23F}a:hover{color:#FFD08A}
+.pend{text-decoration:underline dotted;text-decoration-color:#A79CB3;text-underline-offset:6px;text-decoration-thickness:1px}
+button,.btn{transition:transform 160ms cubic-bezier(0.23,1,0.32,1)}
+button:active,.btn:active{transform:scale(0.97)}
+:focus-visible{outline:2px solid #FFB23F;outline-offset:3px}
+::selection{background:#FFB23F;color:#170E1F}
+.shimmer{background:linear-gradient(100deg,#ECE6DA 0%,#ECE6DA 38%,#FFE2A8 45%,#FF4FB0 50%,#4FF0E6 55%,#ECE6DA 62%,#ECE6DA 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 6s cubic-bezier(0.77,0,0.175,1) 1.2s infinite}
+@keyframes shimmer{0%{background-position:100% 0}45%,100%{background-position:0 0}}
+.holo{background:linear-gradient(90deg,#FF4FB0,#FFB23F,#4FF0E6,#B48CFF,#FF4FB0);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:holo 9s linear infinite}
+@keyframes holo{to{background-position:300% 0}}
+.glow{box-shadow:0 0 28px rgba(255,178,63,0.35)}
+@media (hover:hover) and (pointer:fine){.glow:hover{box-shadow:0 0 44px rgba(255,178,63,0.6),0 0 90px rgba(255,79,176,0.25)}}
+@supports (animation-timeline: view()){.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw linear both;animation-timeline:view();animation-range:entry 10% cover 45%}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion: reduce){.shimmer,.holo{animation:none;background-position:0 0}.draw{animation:none;stroke-dashoffset:0}}
+@media (max-width: 640px){.navx{display:none!important}.emb{flex-basis:88px!important;width:88px;height:88px}.frz-mid{border-left:0!important;border-right:0!important;border-top:1px solid #5A4670;border-bottom:1px solid #5A4670}.frz p{padding:20px 8px!important}.full{flex:1 1 100%!important}}
+a,button{-webkit-tap-highlight-color:transparent}
+</style>
+</head>
+<body>
+<div style="background: #170E1F; color: #ECE6DA; font-family: 'Instrument Sans', sans-serif; font-size: 18px; line-height: 1.6">
+
+  <p style="margin: 0; padding: 12px 24px; text-align: center; font-size: 14px; color: #A79CB3; border-bottom: 1px solid #33243F">Prototipo para revisar con Gonzalo. Lo <span class="pend">subrayado con puntos</span> está por confirmar.</p>
+
+  <header style="max-width: 1240px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 32px">
+    <a href="#inicio" style="font-family: Syne, sans-serif; font-weight: 800; font-size: 26px; letter-spacing: -0.01em; color: #ECE6DA; text-decoration: none; min-height: 44px; display: flex; align-items: center"><span class="pend">Era Labs</span></a>
+    <nav aria-label="Secciones" style="display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 16px">
+      <a class="navx" href="#panteon" style="min-height: 44px; display: flex; align-items: center; color: #ECE6DA">Las herramientas</a>
+      <a class="navx" href="#calidad" style="min-height: 44px; display: flex; align-items: center; color: #ECE6DA">Calidad</a>
+      <a class="navx" href="#oido" style="min-height: 44px; display: flex; align-items: center; color: #ECE6DA">Gonzalo</a>
+      <a href="#aviso" style="min-height: 44px; display: flex; align-items: center">Avísame</a>
+    </nav>
+  </header>
+
+  <section id="inicio" style="max-width: 1240px; margin: 0 auto; padding: clamp(32px, 6vw, 56px) 24px clamp(64px, 10vw, 112px); display: flex; flex-wrap: wrap; gap: clamp(36px, 5vw, 56px); align-items: center">
+    <div style="flex: 999 1 520px; min-width: 0">
+      <h1 id="titulo" style="margin: 0; font-family: Syne, sans-serif; font-weight: 800; font-size: clamp(30px, 5.2vw, 72px); line-height: 0.98; letter-spacing: -0.025em; position: relative"><span id="tituloReal" class="shimmer"><span class="pend">Instrumentos que nadie había inventado todavía</span></span><span id="tituloCifra" hidden aria-hidden="true" style="position: absolute; inset: 0; overflow: hidden; color: #ECE6DA; text-shadow: -2px 0 rgba(255,79,176,0.8), 2px 0 rgba(79,240,230,0.8)"></span></h1>
+      <p style="margin: 32px 0 0; max-width: 34ch; font-size: clamp(18px, 4.6vw, 21px); line-height: 1.5; color: #ECE6DA">Plugins de producción musical para que tu música no suene como la de todo el mundo.</p>
+      <p style="margin: 16px 0 0; max-width: 46ch; color: #A79CB3">Los crea <span class="pend">Gonzalo Merino</span> tras treinta años entre vinilos, cabina y estudio.</p>
+      <div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+        <a href="#aviso" class="btn glow" style="min-height: 52px; padding: 0 28px; display: inline-flex; align-items: center; background: #FFB23F; color: #170E1F; text-decoration: none; font: 700 17px Syne, sans-serif">Avísame cuando salga</a>
+        <a href="#panteon" style="min-height: 52px; display: inline-flex; align-items: center; color: #ECE6DA">Ver las herramientas</a>
+      </div>
+    </div>
+
+    <figure style="flex: 1 1 380px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 16px">
+      <div style="position: relative; width: 100%; aspect-ratio: 1 / 1; background: #1E1329; border: 1px solid #33243F">
+        <svg id="figuraFija" aria-hidden="true" viewBox="0 0 400 400" style="position: absolute; inset: 0; width: 100%; height: 100%">
+            <path id="figuraFijaPath" fill="none" stroke="#FFB23F" stroke-width="2"></path>
+          </svg>
+        <canvas id="osc" role="img" aria-label="Figura de osciloscopio de una quinta, proporción 3:2" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
+        <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,0.22) 0px, rgba(0,0,0,0.22) 1px, transparent 1px, transparent 3px); box-shadow: inset 0 0 80px rgba(0,0,0,0.55)"></div>
+      </div>
+      <div role="group" aria-label="Intervalo" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+          <button type="button" class="pill" data-i="0" aria-pressed="false">Unísono<span style="display: block; font-size: 13px; font-weight: 500; opacity: 0.8">1:1</span></button>
+          <button type="button" class="pill" data-i="1" aria-pressed="false">Octava<span style="display: block; font-size: 13px; font-weight: 500; opacity: 0.8">2:1</span></button>
+          <button type="button" class="pill" data-i="2" aria-pressed="true">Quinta<span style="display: block; font-size: 13px; font-weight: 500; opacity: 0.8">3:2</span></button>
+          <button type="button" class="pill" data-i="3" aria-pressed="false">Cuarta<span style="display: block; font-size: 13px; font-weight: 500; opacity: 0.8">4:3</span></button>
+      </div>
+      <button type="button" id="escuchar" aria-pressed="false" style="min-height: 52px; display: flex; align-items: center; justify-content: center; gap: 10px; border: 1px solid #ECE6DA; background: transparent; color: #ECE6DA; font: 700 16px Syne, sans-serif; cursor: pointer">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path id="escucharIcono" d="M5 3l10 6-10 6z"></path></svg><span id="escucharTexto">Escuchar el intervalo</span>
+      </button>
+      <figcaption style="font-size: 14px; line-height: 1.5; color: #A79CB3">Dos notas a la vez, en la proporción elegida, dibujan esta figura en un osciloscopio. Sonido de ejemplo generado por tu navegador: no es un plugin de Era Labs.</figcaption>
+    </figure>
+  </section>
+
+  <section id="panteon" style="max-width: 1240px; margin: 0 auto; padding: clamp(56px, 10vw, 96px) 24px; border-top: 1px solid #33243F">
+    <div style="display: flex; flex-wrap: wrap; gap: 16px 64px; align-items: end; margin-bottom: 56px">
+      <h2 style="flex: 1 1 360px; margin: 0; font-family: Syne, sans-serif; font-weight: 700; font-size: clamp(34px, 4vw, 56px); line-height: 1.05; letter-spacing: -0.02em">Las herramientas</h2>
+      <p style="flex: 999 1 420px; margin: 0; max-width: 58ch; color: #A79CB3">Cada una con su carácter y su propia figura en el osciloscopio.</p>
+    </div>
+
+    <article style="display: flex; flex-wrap: wrap; gap: 24px 48px; padding: 40px 0; border-top: 1px solid #33243F">
+      <svg role="img" aria-label="Figura de Tastiera" viewBox="0 0 120 120" class="emb" width="132" height="132" style="flex: 0 0 132px; background: #1E1329"><path class="draw" pathLength="1" data-emblema="Tastiera" fill="none" stroke="#FFB23F" stroke-width="1.5"></path></svg>
+      <div style="flex: 1 1 240px">
+        <h3 style="margin: 0; font-family: Syne, sans-serif; font-weight: 800; font-size: 40px; line-height: 1.1">Tastiera</h3>
+        <p style="margin: 6px 0 0; font-size: 15px; color: #A79CB3">Del italiano, teclado. <span class="pend">Hecho, en pruebas</span></p>
+      </div>
+      <p style="flex: 999 1 420px; margin: 0; max-width: 60ch">Afinaciones preparadas para salir del La a 440 Hz, el estándar de casi toda la música actual. Cambias la afinación y la melodía cambia de carácter. <span class="pend">Qué afinaciones trae</span>, lo decide Gonzalo.</p>
+    </article>
+
+    <article style="display: flex; flex-wrap: wrap; gap: 24px 48px; padding: 40px 0; border-top: 1px solid #33243F">
+      <svg role="img" aria-label="Figura del generador MIDI" viewBox="0 0 120 120" class="emb" width="132" height="132" style="flex: 0 0 132px; background: #1E1329"><path class="draw" pathLength="1" data-emblema="Midi" fill="none" stroke="#FFB23F" stroke-width="1.5"></path></svg>
+      <div style="flex: 1 1 240px">
+        <h3 style="margin: 0; font-family: Syne, sans-serif; font-weight: 800; font-size: 40px; line-height: 1.1">Generador MIDI</h3>
+        <p style="margin: 6px 0 0; font-size: 15px; color: #A79CB3"><span class="pend">Nombre por decidir. Hecho, en pruebas</span></p>
+      </div>
+      <p style="flex: 999 1 420px; margin: 0; max-width: 60ch">Responde tres preguntas sobre estilo, tempo y tonalidad, o dale un audio tuyo como inspiración. Te devuelve melodías, acordes o ritmos, en varias capas y con polirritmias, para retocarlos en el piano roll o conversando con la IA.</p>
+    </article>
+
+    <article style="display: flex; flex-wrap: wrap; gap: 24px 48px; padding: 40px 0; border-top: 1px solid #33243F; border-bottom: 1px solid #33243F">
+      <svg role="img" aria-label="Figura de Morfeo" viewBox="0 0 120 120" class="emb" width="132" height="132" style="flex: 0 0 132px; background: #1E1329"><path class="draw" pathLength="1" data-emblema="Morfeo" fill="none" stroke="#3E8C84" stroke-width="1.5"></path></svg>
+      <div style="flex: 1 1 240px">
+        <h3 style="margin: 0; font-family: Syne, sans-serif; font-weight: 800; font-size: 40px; line-height: 1.1">Morfeo</h3>
+        <p style="margin: 6px 0 0; font-size: 15px; color: #A79CB3">El que da forma a los sueños. Recién empezado</p>
+      </div>
+      <p style="flex: 999 1 420px; margin: 0; max-width: 60ch">Entran dos pistas de audio y sale una tercera. Morphing, mezcla, síntesis y sidechain, con los parámetros en tus manos para decidir cómo suena el resultado.</p>
+    </article>
+
+    <p style="margin: 40px 0 0; color: #A79CB3">Después vendrán un sintetizador, una reverb, una máquina de delays y un multiefectos para iPad pensado para DJ.</p>
+  </section>
+
+  <section id="calidad" style="background: #1E1329; border-top: 1px solid #33243F; border-bottom: 1px solid #33243F">
+    <div style="max-width: 1240px; margin: 0 auto; padding: clamp(56px, 10vw, 96px) 24px; display: flex; flex-wrap: wrap; gap: 48px 64px">
+      <div style="flex: 1 1 360px">
+        <h2 style="margin: 0; font-family: Syne, sans-serif; font-weight: 700; font-size: clamp(34px, 4vw, 56px); line-height: 1.05; letter-spacing: -0.02em">Calidad antes que nada</h2>
+        <p style="margin: 28px 0 0; font-family: Syne, sans-serif; font-weight: 600; font-size: clamp(20px, 5vw, 26px); line-height: 1.3; color: #FFB23F"><span class="pend">«Una reverb la tiene cualquiera. Que suene increíblemente bien es lo difícil.»</span></p>
+      </div>
+      <div style="flex: 999 1 460px; max-width: 62ch">
+        <p style="margin: 0 0 20px">Cada plugin se diseña para trabajar a alta resolución, con el objetivo de llegar a 96 kHz y 32 bits. La idea es sencilla: que con solo pasar un audio por él, ya suene mejor.</p>
+        <p style="margin: 0"><span class="pend">Detrás está Hypnos, el motor de investigación en procesado de señal que Gonzalo construye y sigue alimentando.</span> En la mitología, Hypnos es el padre de Morfeo. Aquí también.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="oido" style="max-width: 1240px; margin: 0 auto; padding: clamp(56px, 10vw, 96px) 24px; display: flex; flex-wrap: wrap; gap: 48px 64px">
+    <h2 style="flex: 1 1 360px; margin: 0; font-family: Syne, sans-serif; font-weight: 700; font-size: clamp(34px, 4vw, 56px); line-height: 1.05; letter-spacing: -0.02em">Un oído de treinta años</h2>
+    <div style="flex: 999 1 460px; max-width: 62ch">
+      <p style="margin: 0 0 20px"><span class="pend">Gonzalo Merino</span> se enamoró de la electrónica a principios de los noventa. Compró vinilos antes de saber pinchar, montó fiestas, pinchó y se formó en producción y MIDI. Desde entonces escucha en otro idioma: cómo entra un hi-hat, cómo está filtrado.</p>
+      <p style="margin: 0 0 20px">Hace estas herramientas porque echaba de menos plugins con carácter, que dejen profundizar en la creación en vez de sonar todos igual.</p>
+      <p style="margin: 0; font-weight: 600">Su regla: si un plugin no pasa su propio examen, no sale.</p>
+    </div>
+  </section>
+
+  <section aria-label="Lema" style="background: #0D0713; color: #ECE6DA; border-top: 1px solid #33243F; border-bottom: 1px solid #33243F">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px 56px">
+      <div class="frz" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); border-top: 3px solid #ECE6DA; border-bottom: 3px solid #ECE6DA">
+        <p class="holo" style="margin: 0; padding: 28px 12px; text-align: center; font-family: Syne, sans-serif; font-weight: 800; font-size: clamp(36px, 5vw, 72px); line-height: 1; letter-spacing: 0.04em; text-transform: uppercase">Bueno</p>
+        <p class="holo frz-mid" style="margin: 0; padding: 28px 12px; text-align: center; font-family: Syne, sans-serif; font-weight: 800; font-size: clamp(36px, 5vw, 72px); line-height: 1; letter-spacing: 0.04em; text-transform: uppercase; border-left: 1px solid #5A4670; border-right: 1px solid #5A4670; animation-delay: -3s">Alegre</p>
+        <p class="holo" style="margin: 0; padding: 28px 12px; text-align: center; font-family: Syne, sans-serif; font-weight: 800; font-size: clamp(36px, 5vw, 72px); line-height: 1; letter-spacing: 0.04em; text-transform: uppercase; animation-delay: -6s">Próspero</p>
+      </div>
+      <p style="margin: 20px 0 0; text-align: center; font-size: 16px; color: #A79CB3">Las tres palabras que Gonzalo quiere que se cumplan siempre.</p>
+    </div>
+  </section>
+
+  <section id="aviso" style="max-width: 720px; margin: 0 auto; padding: clamp(64px, 11vw, 104px) 24px">
+    <h2 style="margin: 0 0 12px; font-family: Syne, sans-serif; font-weight: 700; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.08; letter-spacing: -0.02em">Sé de los primeros en oírlo</h2>
+    <p style="margin: 0 0 32px; color: #A79CB3">Un correo cuando haya algo que probar. Nada más.</p>
+    <form id="aviso-form">
+      <label for="correo" style="display: block; margin-bottom: 8px; font-size: 16px">Tu correo</label>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px">
+        <input id="correo" name="correo" type="email" required autocomplete="email" style="flex: 1 1 260px; min-height: 52px; box-sizing: border-box; padding: 0 16px; border: 1px solid #6B5A7E; background: #1E1329; color: #ECE6DA; font: 400 17px 'Instrument Sans', sans-serif">
+        <button type="submit" class="full" style="min-height: 52px; padding: 0 28px; border: 0; background: #FFB23F; color: #170E1F; font: 700 17px Syne, sans-serif; cursor: pointer">Avísame</button>
+      </div>
+    </form>
+    <p id="enviado" hidden role="status" style="margin: 16px 0 0; color: #FFB23F">Prototipo: tu correo no se ha guardado.</p>
+    <p style="margin: 16px 0 0; font-size: 14px; color: #A79CB3">[Aviso de privacidad pendiente antes de publicar]</p>
+  </section>
+
+  <footer style="border-top: 1px solid #33243F; padding: 32px 24px; text-align: center; font-size: 14px; color: #A79CB3">Era Labs. Prototipo de diciembre de 2026 para revisar con Gonzalo Merino.</footer>
+</div>
+<script>
+(function () {
+  'use strict';
+  var RATIOS = [
+    { label: 'unísono', ratio: '1:1', a: 1, b: 1 },
+    { label: 'octava', ratio: '2:1', a: 2, b: 1 },
+    { label: 'quinta', ratio: '3:2', a: 3, b: 2 },
+    { label: 'cuarta', ratio: '4:3', a: 4, b: 3 }
+  ];
+  var pick = 2;
+  var reduced = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  function liss(a, b, delta, size, pad, n) {
+    var d = '', s = size - pad * 2;
+    for (var i = 0; i <= n; i++) {
+      var t = (i / n) * Math.PI * 2;
+      d += (i ? 'L' : 'M') + (pad + s * (0.5 + 0.5 * Math.sin(a * t + delta))).toFixed(1) + ' ' + (pad + s * (0.5 + 0.5 * Math.sin(b * t))).toFixed(1);
+    }
+    return d;
+  }
+
+  // Figuras de las herramientas y figura fija de respaldo
+  var EMB = { Tastiera: [5, 4, Math.PI / 2], Midi: [3, 2, Math.PI / 4], Morfeo: [3, 4, Math.PI / 3] };
+  document.querySelectorAll('[data-emblema]').forEach(function (p) {
+    var e = EMB[p.getAttribute('data-emblema')];
+    p.setAttribute('d', liss(e[0], e[1], e[2], 120, 12, 500));
+  });
+  var fija = document.getElementById('figuraFijaPath');
+  if (fija) fija.setAttribute('d', liss(3, 2, Math.PI / 2, 400, 32, 600));
+
+  // Titular: efecto de descifrado
+  var titulo = document.getElementById('titulo');
+  var real = document.getElementById('tituloReal');
+  var cifra = document.getElementById('tituloCifra');
+  var decoding = false, dt;
+  function decode() {
+    if (reduced || decoding || !real || !cifra) return;
+    var full = real.textContent.trim();
+    if (!full) return;
+    var GLY = 'αβγδεζθλξπσφψωΣΩΔ01/';
+    var chars = Array.from(full);
+    var jit = chars.map(function () { return Math.random(); });
+    var mix = function (p) {
+      return chars.map(function (ch, i) {
+        if (ch === ' ') return ' ';
+        return p >= (i / chars.length) * 0.7 + jit[i] * 0.3 ? ch : GLY[Math.floor(Math.random() * GLY.length)];
+      }).join('');
+    };
+    decoding = true;
+    cifra.textContent = mix(0);
+    cifra.hidden = false;
+    real.style.opacity = '0';
+    var t0 = performance.now() + 250;
+    (function step() {
+      var p = (performance.now() - t0) / 1400;
+      if (p >= 1) { cifra.hidden = true; real.style.opacity = '1'; decoding = false; return; }
+      cifra.textContent = mix(Math.max(0, p));
+      dt = setTimeout(step, 45);
+    })();
+  }
+  if (titulo) titulo.addEventListener('mouseenter', decode);
+  decode();
+
+  // Osciloscopio
+  var cv = document.getElementById('osc');
+  var cur = { a: 3, b: 2 }, phase = Math.PI / 2, start = performance.now(), offscreen = false;
+  if (cv && window.IntersectionObserver) {
+    new IntersectionObserver(function (es) { offscreen = !es[0].isIntersecting; }).observe(cv);
+  }
+  function draw(now) {
+    if (!cv || offscreen || document.hidden) return;
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var w = Math.round(cv.clientWidth * dpr);
+    if (!w) return;
+    if (cv.width !== w) { cv.width = w; cv.height = w; }
+    var g = cv.getContext('2d');
+    var tg = RATIOS[pick];
+    cur.a += (tg.a - cur.a) * (reduced ? 1 : 0.07);
+    cur.b += (tg.b - cur.b) * (reduced ? 1 : 0.07);
+    if (!reduced) phase += 0.004;
+    var p = Math.min(1, (now - start) / 1500);
+    var reveal = reduced ? 1 : 1 - Math.pow(1 - p, 3);
+    g.globalCompositeOperation = 'source-over';
+    if (reduced) g.clearRect(0, 0, w, w);
+    else { g.fillStyle = 'rgba(30,19,41,0.16)'; g.fillRect(0, 0, w, w); }
+    g.lineWidth = 1;
+    for (var i = 1; i < 8; i++) {
+      var v = Math.round((w * i) / 8) + 0.5;
+      g.strokeStyle = i === 4 ? '#3A2A4A' : '#291C35';
+      g.beginPath(); g.moveTo(v, 0); g.lineTo(v, w); g.moveTo(0, v); g.lineTo(w, v); g.stroke();
+    }
+    var pad = w * 0.08, s = w - pad * 2, n = cv.clientWidth < 500 ? 700 : 1200, m = Math.floor(n * reveal);
+    var pt = function (t) { return [pad + s * (0.5 + 0.5 * Math.sin(cur.a * t + phase)), pad + s * (0.5 + 0.5 * Math.sin(cur.b * t))]; };
+    var path = new Path2D();
+    for (var k = 0; k <= m; k++) { var q = pt((k / n) * Math.PI * 2); if (k) path.lineTo(q[0], q[1]); else path.moveTo(q[0], q[1]); }
+    var off = dpr * (reduced ? 1.5 : 2.2 + 1.4 * Math.sin(now * 0.0011));
+    g.globalCompositeOperation = 'lighter';
+    g.lineWidth = 1.6 * dpr;
+    [['rgba(255,79,176,0.6)', -off], ['rgba(79,240,230,0.6)', off]].forEach(function (c) {
+      g.save(); g.translate(c[1], 0); g.strokeStyle = c[0]; g.stroke(path); g.restore();
+    });
+    g.globalCompositeOperation = 'source-over';
+    g.strokeStyle = '#FFB23F';
+    g.lineWidth = 2 * dpr;
+    g.shadowColor = 'rgba(255,178,63,0.7)';
+    g.shadowBlur = 12 * dpr;
+    g.stroke(path);
+    if (!reduced && reveal === 1) {
+      var h = pt(((now * 0.0005) % 1) * Math.PI * 2);
+      g.fillStyle = '#FFE2A8';
+      g.beginPath(); g.arc(h[0], h[1], 3.5 * dpr, 0, Math.PI * 2); g.fill();
+    }
+    g.shadowBlur = 0;
+    var fijaSvg = document.getElementById('figuraFija');
+    if (fijaSvg) fijaSvg.remove();
+  }
+  (function frame(now) { requestAnimationFrame(frame); draw(now); })(performance.now());
+
+  // Intervalos y sonido
+  var ctx = null, o1, o2, master;
+  var BASE = 'min-height: 56px; padding: 6px 4px; cursor: pointer; font: 600 15px "Instrument Sans", sans-serif; line-height: 1.2; ';
+  var pills = Array.prototype.slice.call(document.querySelectorAll('.pill'));
+  function paint() {
+    pills.forEach(function (b, i) {
+      var on = i === pick;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.style.cssText = BASE + (on ? 'background: #FFB23F; color: #170E1F; border: 1px solid #FFB23F' : 'background: transparent; color: #ECE6DA; border: 1px solid #5A4670');
+    });
+    if (cv) cv.setAttribute('aria-label', 'Figura de osciloscopio de una ' + RATIOS[pick].label + ', proporción ' + RATIOS[pick].ratio);
+  }
+  pills.forEach(function (b, i) {
+    b.addEventListener('click', function () {
+      pick = i; paint();
+      if (ctx) {
+        var t = ctx.currentTime;
+        o1.frequency.setTargetAtTime(110 * RATIOS[i].a, t, 0.03);
+        o2.frequency.setTargetAtTime(110 * RATIOS[i].b, t, 0.03);
+      }
+    });
+  });
+  paint();
+
+  var btn = document.getElementById('escuchar');
+  var icon = document.getElementById('escucharIcono');
+  var label = document.getElementById('escucharTexto');
+  function setPlaying(on) {
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    icon.setAttribute('d', on ? 'M5 4v10M13 4v10' : 'M5 3l10 6-10 6z');
+    label.textContent = on ? 'Parar' : 'Escuchar el intervalo';
+  }
+  if (btn) btn.addEventListener('click', function () {
+    if (ctx) {
+      var c = ctx; ctx = null;
+      master.gain.setTargetAtTime(0, c.currentTime, 0.02);
+      setTimeout(function () { c.close(); }, 150);
+      setPlaying(false);
+      return;
+    }
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    ctx = new AC();
+    var t = ctx.currentTime, tg = RATIOS[pick];
+    master = ctx.createGain();
+    master.gain.setValueAtTime(0, t);
+    master.gain.linearRampToValueAtTime(0.07, t + 0.08);
+    master.connect(ctx.destination);
+    o1 = ctx.createOscillator(); o2 = ctx.createOscillator();
+    o1.type = o2.type = 'sine';
+    o1.frequency.value = 110 * tg.a; o2.frequency.value = 110 * tg.b;
+    o1.connect(master); o2.connect(master);
+    o1.start(); o2.start();
+    setPlaying(true);
+  });
+
+  // Formulario (prototipo: no guarda nada)
+  var form = document.getElementById('aviso-form');
+  if (form) form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('enviado').hidden = false;
+  });
+})();
+
+</script>
+</body>
+</html>
